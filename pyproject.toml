@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "forkpath"
+version = "0.1.0"
+description = "Finds attack paths, not just findings, in GitHub Actions workflows"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["github-actions", "security", "static-analysis", "sarif", "ci-cd"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+dependencies = ["PyYAML>=6.0.2,<7"]
+
+[project.scripts]
+forkpath = "forkpath.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "hypothesis>=6.120",
+  "jsonschema>=4.23",
+  "mypy>=1.14",
+  "ruff>=0.9",
+  "types-PyYAML>=6.0",
+  "types-jsonschema>=4.23",
+]
+bench = ["zizmor==1.33.1", "actionlint-py==1.7.12.25"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/forkpath"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "README.md", "LICENSE"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF", "PTH", "C90"]
+ignore = ["RUF001", "RUF002"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+"benchmark/*" = ["S603", "S607", "S101"]
+
+[tool.mypy]
+strict = true
+files = ["src", "benchmark"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["forkpath"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
