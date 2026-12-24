@@ -1,5 +1,7 @@
 # forkpath
 
+[![CI](https://github.com/mahendraa5157/forkpath/actions/workflows/ci.yml/badge.svg)](https://github.com/mahendraa5157/forkpath/actions/workflows/ci.yml)
+
 **Finds attack paths, not just findings, in GitHub Actions workflows.**
 
 Most scanners list problems line by line. forkpath asks the question behind them: *can a stranger
@@ -148,7 +150,6 @@ Use all three. forkpath does not replace the others.
 - Custom authorisation scripts are recognised only in common forms; others cause false alarms.
 - Platform facts and action tables are dated 23 December 2026 and will age (`knowledge.py`).
 - Real-world precision has not been measured, only labelled test data.
-- The CI workflow has been checked locally but has not yet run on GitHub.
 
 ## Development
 

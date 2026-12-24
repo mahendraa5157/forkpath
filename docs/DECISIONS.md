@@ -29,8 +29,7 @@ Choices made without asking, with the reason. Newest last.
 14. **Incomplete scans exit 2.** A file that cannot be read must not look clean.
 15. **CodeQL data is downloaded, not copied**, at a pinned commit.
 16. **CI pins every action by commit** and gives each job only the scopes it needs.
-17. **Not pushed.** No GitHub account was linked to the build environment, so history is local and
-    the GitHub Actions workflow itself has never run on GitHub. Every command in its `test` job
-    was run locally instead.
+17. **Built offline first, then pushed.** Every command in the CI `test` job was run locally before
+    the first push; the workflow passed on its first run on GitHub on 24 December 2026.
 18. **Dependency lockfiles for workflows are not read.** Pinned-by-lockfile actions may still be
     reported by FP007.
