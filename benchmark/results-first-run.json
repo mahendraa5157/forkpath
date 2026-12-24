@@ -1,0 +1,2038 @@
+{
+ "codeql_commit": "ccd3eda728b17545911a130c6803d9b93aaed12a",
+ "corpus": {
+  "scores": {
+   "forkpath (attack path)": {
+    "tp": 29,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.935,
+    "recall": 0.967,
+    "f1": 0.951
+   },
+   "zizmor (any finding)": {
+    "tp": 29,
+    "fp": 21,
+    "fn": 1,
+    "precision": 0.58,
+    "recall": 0.967,
+    "f1": 0.725
+   },
+   "zizmor (high severity)": {
+    "tp": 26,
+    "fp": 20,
+    "fn": 4,
+    "precision": 0.565,
+    "recall": 0.867,
+    "f1": 0.684
+   },
+   "actionlint (untrusted input)": {
+    "tp": 8,
+    "fp": 8,
+    "fn": 22,
+    "precision": 0.5,
+    "recall": 0.267,
+    "f1": 0.348
+   }
+  },
+  "errors": {
+   "forkpath (attack path)": {
+    "false_positives": [
+     "hard-safe-custom-check",
+     "hard-safe-python-filter"
+    ],
+    "missed": [
+     "hard-python-output"
+    ]
+   },
+   "zizmor (any finding)": {
+    "false_positives": [
+     "hard-safe-custom-check",
+     "hard-safe-python-filter",
+     "safe-artifact-checked",
+     "safe-cache-default",
+     "safe-changed-files-new",
+     "safe-checkout-as-data",
+     "safe-dispatch-input",
+     "safe-dispatch-no-right",
+     "safe-event-split",
+     "safe-fork-check",
+     "safe-guarded-checkout",
+     "safe-head-ref-branch",
+     "safe-json-sha",
+     "safe-needs-gate",
+     "safe-owner-comment",
+     "safe-prt-labeler",
+     "safe-pull-request",
+     "safe-tag-release",
+     "safe-tojson-script",
+     "safe-workflow-run-event-check",
+     "safe-workflow-run-push"
+    ],
+    "missed": [
+     "hard-shell-eval"
+    ]
+   },
+   "zizmor (high severity)": {
+    "false_positives": [
+     "hard-safe-custom-check",
+     "safe-artifact-checked",
+     "safe-cache-default",
+     "safe-changed-files-new",
+     "safe-checkout-as-data",
+     "safe-dispatch-input",
+     "safe-dispatch-no-right",
+     "safe-event-split",
+     "safe-fork-check",
+     "safe-guarded-checkout",
+     "safe-head-ref-branch",
+     "safe-json-sha",
+     "safe-needs-gate",
+     "safe-owner-comment",
+     "safe-prt-labeler",
+     "safe-pull-request",
+     "safe-tag-release",
+     "safe-tojson-script",
+     "safe-workflow-run-event-check",
+     "safe-workflow-run-push"
+    ],
+    "missed": [
+     "env-indirection",
+     "hard-python-output",
+     "hard-shell-eval",
+     "step-output-chain"
+    ]
+   },
+   "actionlint (untrusted input)": {
+    "false_positives": [
+     "hard-safe-custom-check",
+     "safe-cache-default",
+     "safe-dispatch-no-right",
+     "safe-event-split",
+     "safe-needs-gate",
+     "safe-owner-comment",
+     "safe-pull-request",
+     "safe-tojson-script"
+    ],
+    "missed": [
+     "api-title",
+     "artifact-executed",
+     "artifact-pr-number",
+     "artifact-to-env",
+     "broken-if-string",
+     "comment-ops",
+     "composite-input",
+     "env-indirection",
+     "hard-bash-c",
+     "hard-git-apply",
+     "hard-python-output",
+     "hard-shell-eval",
+     "local-action-from-pr",
+     "matrix-file-names",
+     "pwn-git-fetch",
+     "pwn-old-checkout",
+     "pwn-opt-out",
+     "pwn-pinned-sha",
+     "reusable-input",
+     "self-hosted-pr",
+     "spoofed-dependabot",
+     "step-output-chain"
+    ]
+   }
+  }
+ },
+ "external": {
+  "code_injection": {
+   "scores": {
+    "development": {
+     "forkpath": {
+      "tp": 106,
+      "fp": 2,
+      "fn": 6,
+      "precision": 0.981,
+      "recall": 0.946,
+      "f1": 0.964
+     },
+     "zizmor": {
+      "tp": 112,
+      "fp": 47,
+      "fn": 0,
+      "precision": 0.704,
+      "recall": 1.0,
+      "f1": 0.827
+     },
+     "zizmor (high confidence)": {
+      "tp": 65,
+      "fp": 24,
+      "fn": 47,
+      "precision": 0.73,
+      "recall": 0.58,
+      "f1": 0.647
+     },
+     "actionlint": {
+      "tp": 37,
+      "fp": 4,
+      "fn": 75,
+      "precision": 0.902,
+      "recall": 0.33,
+      "f1": 0.484
+     },
+     "forkpath, all files": {
+      "tp": 108,
+      "fp": 2,
+      "fn": 6,
+      "precision": 0.982,
+      "recall": 0.947,
+      "f1": 0.964
+     }
+    },
+    "held_out": {
+     "forkpath": {
+      "tp": 89,
+      "fp": 4,
+      "fn": 20,
+      "precision": 0.957,
+      "recall": 0.817,
+      "f1": 0.881
+     },
+     "zizmor": {
+      "tp": 108,
+      "fp": 11,
+      "fn": 1,
+      "precision": 0.908,
+      "recall": 0.991,
+      "f1": 0.947
+     },
+     "zizmor (high confidence)": {
+      "tp": 80,
+      "fp": 3,
+      "fn": 29,
+      "precision": 0.964,
+      "recall": 0.734,
+      "f1": 0.833
+     },
+     "actionlint": {
+      "tp": 44,
+      "fp": 0,
+      "fn": 65,
+      "precision": 1.0,
+      "recall": 0.404,
+      "f1": 0.575
+     },
+     "forkpath, all files": {
+      "tp": 89,
+      "fp": 4,
+      "fn": 21,
+      "precision": 0.957,
+      "recall": 0.809,
+      "f1": 0.877
+     }
+    }
+   },
+   "rejected_by_zizmor": [
+    ".github/workflows/composite-action-caller-1.yml",
+    ".github/workflows/composite-action-caller-2.yml",
+    ".github/workflows/composite-action-caller-3.yml",
+    ".github/workflows/inter-job5.yml"
+   ],
+   "errors": {
+    "development/forkpath": {
+     "false_positives": [
+      [
+       ".github/workflows/gollum.yml",
+       11
+      ],
+      [
+       ".github/workflows/simple1.yml",
+       17
+      ]
+     ],
+     "missed": [
+      [
+       ".github/workflows/test14.yml",
+       16
+      ],
+      [
+       ".github/workflows/test14.yml",
+       27
+      ],
+      [
+       ".github/workflows/test14.yml",
+       37
+      ],
+      [
+       ".github/workflows/test14.yml",
+       48
+      ],
+      [
+       ".github/workflows/test19.yml",
+       39
+      ],
+      [
+       ".github/workflows/test19.yml",
+       72
+      ]
+     ]
+    },
+    "development/zizmor": {
+     "false_positives": [
+      [
+       ".github/workflows/changed-files.yml",
+       27
+      ],
+      [
+       ".github/workflows/changed-files.yml",
+       47
+      ],
+      [
+       ".github/workflows/cross1.yml",
+       59
+      ],
+      [
+       ".github/workflows/cross1.yml",
+       135
+      ],
+      [
+       ".github/workflows/cross1.yml",
+       142
+      ],
+      [
+       ".github/workflows/cross1.yml",
+       149
+      ],
+      [
+       ".github/workflows/cross1.yml",
+       156
+      ],
+      [
+       ".github/workflows/gollum.yml",
+       11
+      ],
+      [
+       ".github/workflows/json_wrap.yml",
+       31
+      ],
+      [
+       ".github/workflows/json_wrap.yml",
+       48
+      ],
+      [
+       ".github/workflows/matrix_flow.yml",
+       27
+      ],
+      [
+       ".github/workflows/no-flow2.yml",
+       29
+      ],
+      [
+       ".github/workflows/output_clobbering1.yml",
+       19
+      ],
+      [
+       ".github/workflows/output_clobbering2.yml",
+       13
+      ],
+      [
+       ".github/workflows/pull_request_target.yml",
+       7
+      ],
+      [
+       ".github/workflows/pull_request_target.yml",
+       8
+      ],
+      [
+       ".github/workflows/simple1.yml",
+       17
+      ],
+      [
+       ".github/workflows/test10.yml",
+       67
+      ],
+      [
+       ".github/workflows/test10.yml",
+       72
+      ],
+      [
+       ".github/workflows/test10.yml",
+       157
+      ],
+      [
+       ".github/workflows/test10.yml",
+       162
+      ],
+      [
+       ".github/workflows/test10.yml",
+       175
+      ],
+      [
+       ".github/workflows/test10.yml",
+       200
+      ],
+      [
+       ".github/workflows/test10.yml",
+       205
+      ],
+      [
+       ".github/workflows/test10.yml",
+       250
+      ],
+      [
+       ".github/workflows/test10.yml",
+       255
+      ],
+      [
+       ".github/workflows/test10.yml",
+       268
+      ],
+      [
+       ".github/workflows/test10.yml",
+       293
+      ],
+      [
+       ".github/workflows/test10.yml",
+       300
+      ],
+      [
+       ".github/workflows/test10.yml",
+       343
+      ],
+      [
+       ".github/workflows/test10.yml",
+       348
+      ],
+      [
+       ".github/workflows/test10.yml",
+       433
+      ],
+      [
+       ".github/workflows/test10.yml",
+       438
+      ],
+      [
+       ".github/workflows/test10.yml",
+       528
+      ],
+      [
+       ".github/workflows/test10.yml",
+       540
+      ],
+      [
+       ".github/workflows/test10.yml",
+       549
+      ],
+      [
+       ".github/workflows/test19.yml",
+       30
+      ],
+      [
+       ".github/workflows/test19.yml",
+       43
+      ],
+      [
+       ".github/workflows/test19.yml",
+       48
+      ],
+      [
+       ".github/workflows/test19.yml",
+       53
+      ],
+      [
+       ".github/workflows/test19.yml",
+       63
+      ],
+      [
+       ".github/workflows/test19.yml",
+       68
+      ],
+      [
+       ".github/workflows/test19.yml",
+       94
+      ],
+      [
+       ".github/workflows/test19.yml",
+       99
+      ],
+      [
+       ".github/workflows/test26.yml",
+       17
+      ],
+      [
+       ".github/workflows/test9.yml",
+       32
+      ],
+      [
+       ".github/workflows/test9.yml",
+       40
+      ]
+     ],
+     "missed": []
+    },
+    "development/zizmor (high confidence)": {
+     "false_positives": [
+      [
+       ".github/workflows/cross1.yml",
+       59
+      ],
+      [
+       ".github/workflows/cross1.yml",
+       135
+      ],
+      [
+       ".github/workflows/cross1.yml",
+       142
+      ],
+      [
+       ".github/workflows/cross1.yml",
+       149
+      ],
+      [
+       ".github/workflows/cross1.yml",
+       156
+      ],
+      [
+       ".github/workflows/gollum.yml",
+       11
+      ],
+      [
+       ".github/workflows/pull_request_target.yml",
+       7
+      ],
+      [
+       ".github/workflows/pull_request_target.yml",
+       8
+      ],
+      [
+       ".github/workflows/test10.yml",
+       67
+      ],
+      [
+       ".github/workflows/test10.yml",
+       72
+      ],
+      [
+       ".github/workflows/test10.yml",
+       157
+      ],
+      [
+       ".github/workflows/test10.yml",
+       162
+      ],
+      [
+       ".github/workflows/test10.yml",
+       250
+      ],
+      [
+       ".github/workflows/test10.yml",
+       255
+      ],
+      [
+       ".github/workflows/test10.yml",
+       343
+      ],
+      [
+       ".github/workflows/test10.yml",
+       348
+      ],
+      [
+       ".github/workflows/test10.yml",
+       433
+      ],
+      [
+       ".github/workflows/test10.yml",
+       438
+      ],
+      [
+       ".github/workflows/test10.yml",
+       528
+      ],
+      [
+       ".github/workflows/test10.yml",
+       540
+      ],
+      [
+       ".github/workflows/test19.yml",
+       43
+      ],
+      [
+       ".github/workflows/test26.yml",
+       17
+      ],
+      [
+       ".github/workflows/test9.yml",
+       32
+      ],
+      [
+       ".github/workflows/test9.yml",
+       40
+      ]
+     ],
+     "missed": [
+      [
+       ".github/workflows/argus_case_study.yml",
+       24
+      ],
+      [
+       ".github/workflows/artifactpoisoning3.yml",
+       53
+      ],
+      [
+       ".github/workflows/artifactpoisoning5.yml",
+       21
+      ],
+      [
+       ".github/workflows/artifactpoisoning6.yml",
+       20
+      ],
+      [
+       ".github/workflows/artifactpoisoning6.yml",
+       28
+      ],
+      [
+       ".github/workflows/changed-files.yml",
+       18
+      ],
+      [
+       ".github/workflows/changed-files.yml",
+       38
+      ],
+      [
+       ".github/workflows/changed-files.yml",
+       56
+      ],
+      [
+       ".github/workflows/simple1.yml",
+       14
+      ],
+      [
+       ".github/workflows/test14.yml",
+       16
+      ],
+      [
+       ".github/workflows/test14.yml",
+       27
+      ],
+      [
+       ".github/workflows/test17.yml",
+       22
+      ],
+      [
+       ".github/workflows/test17.yml",
+       55
+      ],
+      [
+       ".github/workflows/test17.yml",
+       68
+      ],
+      [
+       ".github/workflows/test19.yml",
+       14
+      ],
+      [
+       ".github/workflows/test19.yml",
+       19
+      ],
+      [
+       ".github/workflows/test19.yml",
+       24
+      ],
+      [
+       ".github/workflows/test19.yml",
+       29
+      ],
+      [
+       ".github/workflows/test19.yml",
+       34
+      ],
+      [
+       ".github/workflows/test19.yml",
+       39
+      ],
+      [
+       ".github/workflows/test19.yml",
+       47
+      ],
+      [
+       ".github/workflows/test19.yml",
+       52
+      ],
+      [
+       ".github/workflows/test19.yml",
+       57
+      ],
+      [
+       ".github/workflows/test19.yml",
+       62
+      ],
+      [
+       ".github/workflows/test19.yml",
+       67
+      ],
+      [
+       ".github/workflows/test19.yml",
+       72
+      ],
+      [
+       ".github/workflows/test19.yml",
+       80
+      ],
+      [
+       ".github/workflows/test19.yml",
+       85
+      ],
+      [
+       ".github/workflows/test19.yml",
+       90
+      ],
+      [
+       ".github/workflows/test19.yml",
+       98
+      ],
+      [
+       ".github/workflows/test19.yml",
+       103
+      ],
+      [
+       ".github/workflows/test19.yml",
+       108
+      ],
+      [
+       ".github/workflows/test19.yml",
+       117
+      ],
+      [
+       ".github/workflows/test19.yml",
+       123
+      ],
+      [
+       ".github/workflows/test19.yml",
+       129
+      ],
+      [
+       ".github/workflows/test25.yml",
+       12
+      ],
+      [
+       ".github/workflows/test25.yml",
+       13
+      ],
+      [
+       ".github/workflows/test26.yml",
+       28
+      ],
+      [
+       ".github/workflows/test26.yml",
+       29
+      ],
+      [
+       ".github/workflows/test5.yml",
+       12
+      ],
+      [
+       ".github/workflows/test7.yml",
+       17
+      ],
+      [
+       ".github/workflows/test7.yml",
+       19
+      ],
+      [
+       ".github/workflows/test9.yml",
+       20
+      ],
+      [
+       ".github/workflows/test9.yml",
+       25
+      ],
+      [
+       ".github/workflows/test9.yml",
+       26
+      ],
+      [
+       ".github/workflows/test9.yml",
+       27
+      ],
+      [
+       ".github/workflows/test9.yml",
+       28
+      ]
+     ]
+    },
+    "development/actionlint": {
+     "false_positives": [
+      [
+       ".github/workflows/pull_request_target.yml",
+       7
+      ],
+      [
+       ".github/workflows/pull_request_target.yml",
+       8
+      ],
+      [
+       ".github/workflows/test9.yml",
+       32
+      ],
+      [
+       ".github/workflows/test9.yml",
+       40
+      ]
+     ],
+     "missed": [
+      [
+       ".github/workflows/argus_case_study.yml",
+       24
+      ],
+      [
+       ".github/workflows/artifactpoisoning3.yml",
+       53
+      ],
+      [
+       ".github/workflows/artifactpoisoning5.yml",
+       21
+      ],
+      [
+       ".github/workflows/artifactpoisoning6.yml",
+       20
+      ],
+      [
+       ".github/workflows/artifactpoisoning6.yml",
+       28
+      ],
+      [
+       ".github/workflows/changed-files.yml",
+       18
+      ],
+      [
+       ".github/workflows/changed-files.yml",
+       38
+      ],
+      [
+       ".github/workflows/changed-files.yml",
+       56
+      ],
+      [
+       ".github/workflows/cross3.yml",
+       37
+      ],
+      [
+       ".github/workflows/cross3.yml",
+       45
+      ],
+      [
+       ".github/workflows/gollum.yml",
+       7
+      ],
+      [
+       ".github/workflows/gollum.yml",
+       8
+      ],
+      [
+       ".github/workflows/pull_request_review.yml",
+       11
+      ],
+      [
+       ".github/workflows/pull_request_review.yml",
+       12
+      ],
+      [
+       ".github/workflows/pull_request_target.yml",
+       13
+      ],
+      [
+       ".github/workflows/pull_request_target.yml",
+       14
+      ],
+      [
+       ".github/workflows/simple1.yml",
+       14
+      ],
+      [
+       ".github/workflows/simple3.yml",
+       18
+      ],
+      [
+       ".github/workflows/test10.yml",
+       46
+      ],
+      [
+       ".github/workflows/test10.yml",
+       141
+      ],
+      [
+       ".github/workflows/test10.yml",
+       234
+      ],
+      [
+       ".github/workflows/test10.yml",
+       327
+      ],
+      [
+       ".github/workflows/test10.yml",
+       417
+      ],
+      [
+       ".github/workflows/test10.yml",
+       512
+      ],
+      [
+       ".github/workflows/test14.yml",
+       16
+      ],
+      [
+       ".github/workflows/test14.yml",
+       27
+      ],
+      [
+       ".github/workflows/test14.yml",
+       37
+      ],
+      [
+       ".github/workflows/test14.yml",
+       48
+      ],
+      [
+       ".github/workflows/test16.yml",
+       211
+      ],
+      [
+       ".github/workflows/test17.yml",
+       22
+      ],
+      [
+       ".github/workflows/test17.yml",
+       39
+      ],
+      [
+       ".github/workflows/test17.yml",
+       55
+      ],
+      [
+       ".github/workflows/test17.yml",
+       68
+      ],
+      [
+       ".github/workflows/test19.yml",
+       14
+      ],
+      [
+       ".github/workflows/test19.yml",
+       19
+      ],
+      [
+       ".github/workflows/test19.yml",
+       24
+      ],
+      [
+       ".github/workflows/test19.yml",
+       29
+      ],
+      [
+       ".github/workflows/test19.yml",
+       34
+      ],
+      [
+       ".github/workflows/test19.yml",
+       39
+      ],
+      [
+       ".github/workflows/test19.yml",
+       47
+      ],
+      [
+       ".github/workflows/test19.yml",
+       52
+      ],
+      [
+       ".github/workflows/test19.yml",
+       57
+      ],
+      [
+       ".github/workflows/test19.yml",
+       62
+      ],
+      [
+       ".github/workflows/test19.yml",
+       67
+      ],
+      [
+       ".github/workflows/test19.yml",
+       72
+      ],
+      [
+       ".github/workflows/test19.yml",
+       80
+      ],
+      [
+       ".github/workflows/test19.yml",
+       85
+      ],
+      [
+       ".github/workflows/test19.yml",
+       90
+      ],
+      [
+       ".github/workflows/test19.yml",
+       98
+      ],
+      [
+       ".github/workflows/test19.yml",
+       103
+      ],
+      [
+       ".github/workflows/test19.yml",
+       108
+      ],
+      [
+       ".github/workflows/test19.yml",
+       117
+      ],
+      [
+       ".github/workflows/test19.yml",
+       123
+      ],
+      [
+       ".github/workflows/test19.yml",
+       129
+      ],
+      [
+       ".github/workflows/test25.yml",
+       12
+      ],
+      [
+       ".github/workflows/test25.yml",
+       13
+      ],
+      [
+       ".github/workflows/test26.yml",
+       28
+      ],
+      [
+       ".github/workflows/test26.yml",
+       29
+      ],
+      [
+       ".github/workflows/test7.yml",
+       17
+      ],
+      [
+       ".github/workflows/test7.yml",
+       19
+      ],
+      [
+       ".github/workflows/test9.yml",
+       20
+      ],
+      [
+       ".github/workflows/test9.yml",
+       25
+      ],
+      [
+       ".github/workflows/test9.yml",
+       26
+      ],
+      [
+       ".github/workflows/test9.yml",
+       27
+      ],
+      [
+       ".github/workflows/test9.yml",
+       28
+      ],
+      [
+       ".github/workflows/workflow_run.yml",
+       9
+      ],
+      [
+       ".github/workflows/workflow_run.yml",
+       10
+      ],
+      [
+       ".github/workflows/workflow_run.yml",
+       11
+      ],
+      [
+       ".github/workflows/workflow_run.yml",
+       12
+      ],
+      [
+       ".github/workflows/workflow_run.yml",
+       13
+      ],
+      [
+       ".github/workflows/workflow_run.yml",
+       14
+      ],
+      [
+       ".github/workflows/workflow_run.yml",
+       15
+      ],
+      [
+       ".github/workflows/workflow_run.yml",
+       16
+      ],
+      [
+       ".github/workflows/workflow_run_branches4.yml",
+       13
+      ],
+      [
+       ".github/workflows/workflow_run_branches5.yml",
+       13
+      ]
+     ]
+    },
+    "held_out/forkpath": {
+     "false_positives": [
+      [
+       ".github/workflows/simple2.yml",
+       33
+      ],
+      [
+       ".github/workflows/test2.yml",
+       49
+      ],
+      [
+       ".github/workflows/test2.yml",
+       61
+      ],
+      [
+       ".github/workflows/test4.yml",
+       21
+      ]
+     ],
+     "missed": [
+      [
+       ".github/workflows/artifactpoisoning2.yml",
+       19
+      ],
+      [
+       ".github/workflows/composite-action-caller-4.yml",
+       17
+      ],
+      [
+       ".github/workflows/inter-job0.yml",
+       42
+      ],
+      [
+       ".github/workflows/inter-job1.yml",
+       42
+      ],
+      [
+       ".github/workflows/inter-job2.yml",
+       44
+      ],
+      [
+       ".github/workflows/inter-job4.yml",
+       43
+      ],
+      [
+       ".github/workflows/merge_group_code_injection.yml",
+       11
+      ],
+      [
+       ".github/workflows/schedule_remote_code_injection.yml",
+       18
+      ],
+      [
+       ".github/workflows/self_needs.yml",
+       20
+      ],
+      [
+       ".github/workflows/slash_command2.yml",
+       20
+      ],
+      [
+       ".github/workflows/test11.yml",
+       54
+      ],
+      [
+       ".github/workflows/test11.yml",
+       55
+      ],
+      [
+       ".github/workflows/test12.yml",
+       10
+      ],
+      [
+       ".github/workflows/test13.yml",
+       12
+      ],
+      [
+       ".github/workflows/test15.yml",
+       13
+      ],
+      [
+       ".github/workflows/test15.yml",
+       21
+      ],
+      [
+       ".github/workflows/test15.yml",
+       28
+      ],
+      [
+       ".github/workflows/test15.yml",
+       36
+      ],
+      [
+       ".github/workflows/test18.yml",
+       16
+      ],
+      [
+       ".github/workflows/untrusted_checkout1.yml",
+       14
+      ]
+     ]
+    },
+    "held_out/zizmor": {
+     "false_positives": [
+      [
+       ".github/workflows/no-flow1.yml",
+       16
+      ],
+      [
+       ".github/workflows/simple2.yml",
+       33
+      ],
+      [
+       ".github/workflows/slash_command1.yml",
+       19
+      ],
+      [
+       ".github/workflows/test11.yml",
+       30
+      ],
+      [
+       ".github/workflows/test2.yml",
+       49
+      ],
+      [
+       ".github/workflows/test2.yml",
+       61
+      ],
+      [
+       ".github/workflows/test23.yml",
+       13
+      ],
+      [
+       ".github/workflows/test23.yml",
+       59
+      ],
+      [
+       ".github/workflows/test23.yml",
+       62
+      ],
+      [
+       ".github/workflows/test27.yml",
+       22
+      ],
+      [
+       ".github/workflows/test4.yml",
+       21
+      ]
+     ],
+     "missed": [
+      [
+       ".github/workflows/test12.yml",
+       10
+      ]
+     ]
+    },
+    "held_out/zizmor (high confidence)": {
+     "false_positives": [
+      [
+       ".github/workflows/test11.yml",
+       30
+      ],
+      [
+       ".github/workflows/test27.yml",
+       22
+      ],
+      [
+       ".github/workflows/test4.yml",
+       21
+      ]
+     ],
+     "missed": [
+      [
+       ".github/workflows/artifactpoisoning1.yml",
+       24
+      ],
+      [
+       ".github/workflows/artifactpoisoning2.yml",
+       19
+      ],
+      [
+       ".github/workflows/artifactpoisoning4.yml",
+       21
+      ],
+      [
+       ".github/workflows/artifactpoisoning7.yml",
+       29
+      ],
+      [
+       ".github/workflows/artifactpoisoning8.yml",
+       21
+      ],
+      [
+       ".github/workflows/composite-action-caller-4.yml",
+       17
+      ],
+      [
+       ".github/workflows/image_link_generator.yml",
+       35
+      ],
+      [
+       ".github/workflows/inter-job0.yml",
+       42
+      ],
+      [
+       ".github/workflows/inter-job1.yml",
+       42
+      ],
+      [
+       ".github/workflows/inter-job2.yml",
+       44
+      ],
+      [
+       ".github/workflows/inter-job4.yml",
+       43
+      ],
+      [
+       ".github/workflows/matrix.yml",
+       41
+      ],
+      [
+       ".github/workflows/schedule_remote_code_injection.yml",
+       18
+      ],
+      [
+       ".github/workflows/self_needs.yml",
+       19
+      ],
+      [
+       ".github/workflows/self_needs.yml",
+       20
+      ],
+      [
+       ".github/workflows/simple2.yml",
+       26
+      ],
+      [
+       ".github/workflows/slash_command2.yml",
+       20
+      ],
+      [
+       ".github/workflows/test.yml",
+       52
+      ],
+      [
+       ".github/workflows/test11.yml",
+       54
+      ],
+      [
+       ".github/workflows/test11.yml",
+       55
+      ],
+      [
+       ".github/workflows/test12.yml",
+       10
+      ],
+      [
+       ".github/workflows/test15.yml",
+       13
+      ],
+      [
+       ".github/workflows/test15.yml",
+       21
+      ],
+      [
+       ".github/workflows/test18.yml",
+       16
+      ],
+      [
+       ".github/workflows/test2.yml",
+       25
+      ],
+      [
+       ".github/workflows/test2.yml",
+       37
+      ],
+      [
+       ".github/workflows/test24.yml",
+       17
+      ],
+      [
+       ".github/workflows/test27.yml",
+       51
+      ],
+      [
+       ".github/workflows/untrusted_checkout1.yml",
+       14
+      ]
+     ]
+    },
+    "held_out/actionlint": {
+     "false_positives": [],
+     "missed": [
+      [
+       ".github/workflows/artifactpoisoning1.yml",
+       24
+      ],
+      [
+       ".github/workflows/artifactpoisoning2.yml",
+       19
+      ],
+      [
+       ".github/workflows/artifactpoisoning4.yml",
+       21
+      ],
+      [
+       ".github/workflows/artifactpoisoning7.yml",
+       29
+      ],
+      [
+       ".github/workflows/artifactpoisoning8.yml",
+       21
+      ],
+      [
+       ".github/workflows/composite-action-caller-4.yml",
+       17
+      ],
+      [
+       ".github/workflows/image_link_generator.yml",
+       35
+      ],
+      [
+       ".github/workflows/inter-job0.yml",
+       42
+      ],
+      [
+       ".github/workflows/inter-job1.yml",
+       42
+      ],
+      [
+       ".github/workflows/inter-job2.yml",
+       44
+      ],
+      [
+       ".github/workflows/inter-job4.yml",
+       43
+      ],
+      [
+       ".github/workflows/issues.yaml",
+       15
+      ],
+      [
+       ".github/workflows/issues.yaml",
+       17
+      ],
+      [
+       ".github/workflows/issues.yaml",
+       18
+      ],
+      [
+       ".github/workflows/level1.yml",
+       35
+      ],
+      [
+       ".github/workflows/matrix.yml",
+       41
+      ],
+      [
+       ".github/workflows/merge_group_code_injection.yml",
+       9
+      ],
+      [
+       ".github/workflows/merge_group_code_injection.yml",
+       11
+      ],
+      [
+       ".github/workflows/pull_request_review_comment.yml",
+       11
+      ],
+      [
+       ".github/workflows/pull_request_review_comment.yml",
+       12
+      ],
+      [
+       ".github/workflows/push.yml",
+       13
+      ],
+      [
+       ".github/workflows/push.yml",
+       14
+      ],
+      [
+       ".github/workflows/push.yml",
+       15
+      ],
+      [
+       ".github/workflows/push.yml",
+       16
+      ],
+      [
+       ".github/workflows/push_and_workflow_dispatch.yml",
+       15
+      ],
+      [
+       ".github/workflows/push_and_workflow_dispatch.yml",
+       16
+      ],
+      [
+       ".github/workflows/push_and_workflow_dispatch.yml",
+       17
+      ],
+      [
+       ".github/workflows/push_and_workflow_dispatch.yml",
+       18
+      ],
+      [
+       ".github/workflows/repository_check.yml",
+       86
+      ],
+      [
+       ".github/workflows/repository_check.yml",
+       93
+      ],
+      [
+       ".github/workflows/reusable-workflow-1.yml",
+       36
+      ],
+      [
+       ".github/workflows/reusable-workflow-1.yml",
+       40
+      ],
+      [
+       ".github/workflows/reusable-workflow-2.yml",
+       36
+      ],
+      [
+       ".github/workflows/reusable-workflow-2.yml",
+       40
+      ],
+      [
+       ".github/workflows/schedule_remote_code_injection.yml",
+       18
+      ],
+      [
+       ".github/workflows/self_needs.yml",
+       19
+      ],
+      [
+       ".github/workflows/self_needs.yml",
+       20
+      ],
+      [
+       ".github/workflows/simple2.yml",
+       26
+      ],
+      [
+       ".github/workflows/slash_command2.yml",
+       20
+      ],
+      [
+       ".github/workflows/test.yml",
+       52
+      ],
+      [
+       ".github/workflows/test1.yml",
+       26
+      ],
+      [
+       ".github/workflows/test11.yml",
+       54
+      ],
+      [
+       ".github/workflows/test11.yml",
+       55
+      ],
+      [
+       ".github/workflows/test12.yml",
+       10
+      ],
+      [
+       ".github/workflows/test13.yml",
+       10
+      ],
+      [
+       ".github/workflows/test13.yml",
+       11
+      ],
+      [
+       ".github/workflows/test13.yml",
+       12
+      ],
+      [
+       ".github/workflows/test13.yml",
+       13
+      ],
+      [
+       ".github/workflows/test15.yml",
+       13
+      ],
+      [
+       ".github/workflows/test15.yml",
+       21
+      ],
+      [
+       ".github/workflows/test15.yml",
+       28
+      ],
+      [
+       ".github/workflows/test15.yml",
+       36
+      ],
+      [
+       ".github/workflows/test18.yml",
+       16
+      ],
+      [
+       ".github/workflows/test2.yml",
+       25
+      ],
+      [
+       ".github/workflows/test2.yml",
+       37
+      ],
+      [
+       ".github/workflows/test24.yml",
+       17
+      ],
+      [
+       ".github/workflows/test27.yml",
+       51
+      ],
+      [
+       ".github/workflows/test3.yml",
+       52
+      ],
+      [
+       ".github/workflows/test4.yml",
+       13
+      ],
+      [
+       ".github/workflows/test4.yml",
+       17
+      ],
+      [
+       ".github/workflows/test4.yml",
+       25
+      ],
+      [
+       ".github/workflows/untrusted_checkout1.yml",
+       14
+      ],
+      [
+       ".github/workflows/workflow_run_branches1.yml",
+       13
+      ],
+      [
+       ".github/workflows/workflow_run_branches2.yml",
+       13
+      ],
+      [
+       ".github/workflows/workflow_run_branches3.yml",
+       12
+      ]
+     ]
+    },
+    "development/forkpath, all files": {
+     "false_positives": [
+      [
+       ".github/workflows/gollum.yml",
+       11
+      ],
+      [
+       ".github/workflows/simple1.yml",
+       17
+      ]
+     ],
+     "missed": [
+      [
+       ".github/workflows/test14.yml",
+       16
+      ],
+      [
+       ".github/workflows/test14.yml",
+       27
+      ],
+      [
+       ".github/workflows/test14.yml",
+       37
+      ],
+      [
+       ".github/workflows/test14.yml",
+       48
+      ],
+      [
+       ".github/workflows/test19.yml",
+       39
+      ],
+      [
+       ".github/workflows/test19.yml",
+       72
+      ]
+     ]
+    },
+    "held_out/forkpath, all files": {
+     "false_positives": [
+      [
+       ".github/workflows/simple2.yml",
+       33
+      ],
+      [
+       ".github/workflows/test2.yml",
+       49
+      ],
+      [
+       ".github/workflows/test2.yml",
+       61
+      ],
+      [
+       ".github/workflows/test4.yml",
+       21
+      ]
+     ],
+     "missed": [
+      [
+       ".github/workflows/artifactpoisoning2.yml",
+       19
+      ],
+      [
+       ".github/workflows/composite-action-caller-4.yml",
+       17
+      ],
+      [
+       ".github/workflows/inter-job0.yml",
+       42
+      ],
+      [
+       ".github/workflows/inter-job1.yml",
+       42
+      ],
+      [
+       ".github/workflows/inter-job2.yml",
+       44
+      ],
+      [
+       ".github/workflows/inter-job4.yml",
+       43
+      ],
+      [
+       ".github/workflows/inter-job5.yml",
+       43
+      ],
+      [
+       ".github/workflows/merge_group_code_injection.yml",
+       11
+      ],
+      [
+       ".github/workflows/schedule_remote_code_injection.yml",
+       18
+      ],
+      [
+       ".github/workflows/self_needs.yml",
+       20
+      ],
+      [
+       ".github/workflows/slash_command2.yml",
+       20
+      ],
+      [
+       ".github/workflows/test11.yml",
+       54
+      ],
+      [
+       ".github/workflows/test11.yml",
+       55
+      ],
+      [
+       ".github/workflows/test12.yml",
+       10
+      ],
+      [
+       ".github/workflows/test13.yml",
+       12
+      ],
+      [
+       ".github/workflows/test15.yml",
+       13
+      ],
+      [
+       ".github/workflows/test15.yml",
+       21
+      ],
+      [
+       ".github/workflows/test15.yml",
+       28
+      ],
+      [
+       ".github/workflows/test15.yml",
+       36
+      ],
+      [
+       ".github/workflows/test18.yml",
+       16
+      ],
+      [
+       ".github/workflows/untrusted_checkout1.yml",
+       14
+      ]
+     ]
+    }
+   }
+  },
+  "checkout": {
+   "scores": {
+    "development": {
+     "forkpath (labels' era)": {
+      "tp": 17,
+      "fp": 1,
+      "fn": 10,
+      "precision": 0.944,
+      "recall": 0.63,
+      "f1": 0.756
+     },
+     "forkpath (default)": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1.0,
+      "recall": 0.407,
+      "f1": 0.579
+     }
+    },
+    "held_out": {
+     "forkpath (labels' era)": {
+      "tp": 22,
+      "fp": 1,
+      "fn": 2,
+      "precision": 0.957,
+      "recall": 0.917,
+      "f1": 0.936
+     },
+     "forkpath (default)": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1.0,
+      "recall": 0.333,
+      "f1": 0.5
+     }
+    }
+   },
+   "errors": {
+    "development/forkpath (labels' era)": {
+     "false_positives": [
+      [
+       ".github/workflows/actor_trusted_checkout.yml",
+       9
+      ]
+     ],
+     "missed": [
+      [
+       ".github/workflows/issue_comment_direct.yml",
+       12
+      ],
+      [
+       ".github/workflows/label_trusted_checkout2.yml",
+       12
+      ],
+      [
+       ".github/workflows/level0.yml",
+       125
+      ],
+      [
+       ".github/workflows/test11.yml",
+       84
+      ],
+      [
+       ".github/workflows/test13.yml",
+       20
+      ],
+      [
+       ".github/workflows/test14.yml",
+       105
+      ],
+      [
+       ".github/workflows/workflow_run_untrusted_checkout.yml",
+       13
+      ],
+      [
+       ".github/workflows/workflow_run_untrusted_checkout.yml",
+       16
+      ],
+      [
+       ".github/workflows/workflow_run_untrusted_checkout_2.yml",
+       13
+      ],
+      [
+       ".github/workflows/workflow_run_untrusted_checkout_2.yml",
+       16
+      ]
+     ]
+    },
+    "development/forkpath (default)": {
+     "false_positives": [],
+     "missed": [
+      [
+       ".github/workflows/issue_comment_direct.yml",
+       12
+      ],
+      [
+       ".github/workflows/label_trusted_checkout2.yml",
+       12
+      ],
+      [
+       ".github/workflows/level0.yml",
+       99
+      ],
+      [
+       ".github/workflows/level0.yml",
+       125
+      ],
+      [
+       ".github/workflows/test11.yml",
+       84
+      ],
+      [
+       ".github/workflows/test13.yml",
+       20
+      ],
+      [
+       ".github/workflows/test14.yml",
+       105
+      ],
+      [
+       ".github/workflows/untrusted_checkout.yml",
+       8
+      ],
+      [
+       ".github/workflows/untrusted_checkout.yml",
+       23
+      ],
+      [
+       ".github/workflows/untrusted_checkout_5.yml",
+       11
+      ],
+      [
+       ".github/workflows/untrusted_checkout_5.yml",
+       14
+      ],
+      [
+       ".github/workflows/untrusted_checkout_no_needs.yml",
+       26
+      ],
+      [
+       ".github/workflows/workflow_run_untrusted_checkout.yml",
+       13
+      ],
+      [
+       ".github/workflows/workflow_run_untrusted_checkout.yml",
+       16
+      ],
+      [
+       ".github/workflows/workflow_run_untrusted_checkout_2.yml",
+       13
+      ],
+      [
+       ".github/workflows/workflow_run_untrusted_checkout_2.yml",
+       16
+      ]
+     ]
+    },
+    "held_out/forkpath (labels' era)": {
+     "false_positives": [
+      [
+       ".github/workflows/test16.yml",
+       221
+      ]
+     ],
+     "missed": [
+      [
+       ".github/workflows/reusable_local.yml",
+       23
+      ],
+      [
+       ".github/workflows/test27.yml",
+       18
+      ]
+     ]
+    },
+    "held_out/forkpath (default)": {
+     "false_positives": [],
+     "missed": [
+      [
+       ".github/workflows/auto_ci.yml",
+       20
+      ],
+      [
+       ".github/workflows/auto_ci.yml",
+       67
+      ],
+      [
+       ".github/workflows/dependabot3.yml",
+       15
+      ],
+      [
+       ".github/workflows/pr-workflow.yml",
+       103
+      ],
+      [
+       ".github/workflows/pr-workflow.yml",
+       139
+      ],
+      [
+       ".github/workflows/pr-workflow.yml",
+       216
+      ],
+      [
+       ".github/workflows/pr-workflow.yml",
+       250
+      ],
+      [
+       ".github/workflows/pr-workflow.yml",
+       284
+      ],
+      [
+       ".github/workflows/pr-workflow.yml",
+       386
+      ],
+      [
+       ".github/workflows/pr-workflow.yml",
+       444
+      ],
+      [
+       ".github/workflows/reusable_local.yml",
+       23
+      ],
+      [
+       ".github/workflows/test10.yml",
+       20
+      ],
+      [
+       ".github/workflows/test17.yml",
+       12
+      ],
+      [
+       ".github/workflows/test27.yml",
+       18
+      ],
+      [
+       ".github/workflows/test29.yml",
+       8
+      ],
+      [
+       ".github/workflows/untrusted_checkout_permissions_check.yml",
+       36
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "speed": {
+  "workflows": 97,
+  "forkpath_seconds": 0.24,
+  "zizmor_seconds": 0.33,
+  "actionlint_seconds": 0.01
+ }
+}
