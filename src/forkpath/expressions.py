@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 from dataclasses import dataclass
+from functools import lru_cache
 
 from forkpath import limits
 
@@ -194,6 +195,7 @@ def _access(node: Expr, key: str) -> Expr:
     return Access(node, key)
 
 
+@lru_cache(maxsize=4096)
 def parse(text: str) -> Expr:
     """Parse expression text (without ``${{ }}``). Never raises; returns ``Bad`` instead."""
     if len(text) > limits.MAX_EXPR_CHARS:
@@ -260,6 +262,17 @@ def flows(expr: Expr, suffix: tuple[str, ...] = ()) -> Iterator[tuple[Ctx, tuple
     elif isinstance(expr, Call) and expr.name in _PASS_THROUGH:
         for arg in expr.args:
             yield from flows(arg, suffix)
+
+
+def without_json(expr: Expr) -> Expr:
+    """Drop ``toJSON(...)`` results: JSON is a valid, inert literal inside JavaScript."""
+    if isinstance(expr, Call):
+        if expr.name == "tojson":
+            return Lit("")
+        return Call(expr.name, tuple(without_json(a) for a in expr.args))
+    if isinstance(expr, Bin):
+        return Bin(expr.op, without_json(expr.left), without_json(expr.right))
+    return expr
 
 
 def contexts(expr: Expr) -> Iterator[Ctx]:
