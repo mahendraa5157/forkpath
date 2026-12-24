@@ -1,0 +1,12 @@
+name: W
+on:
+  pull_request_target:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - id: c
+        uses: tj-actions/changed-files@v46
+      - run: echo ${{ steps.c.outputs.all_changed_files }}

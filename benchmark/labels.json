@@ -1,0 +1,222 @@
+{
+  "issue-title-script": {
+    "exploitable": true,
+    "why": "Issue title interpolated into a shell script"
+  },
+  "comment-body-github-script": {
+    "exploitable": true,
+    "why": "Comment body interpolated into JavaScript"
+  },
+  "bracket-notation": {
+    "exploitable": true,
+    "why": "Same context written with index syntax"
+  },
+  "head-ref-prt": {
+    "exploitable": true,
+    "why": "Branch name in a script on pull_request_target"
+  },
+  "env-indirection": {
+    "exploitable": true,
+    "why": "Workflow-level env carries the title, then ${{ env.X }}"
+  },
+  "step-output-chain": {
+    "exploitable": true,
+    "why": "Title goes through two step outputs"
+  },
+  "api-title": {
+    "exploitable": true,
+    "why": "Title fetched with gh, then interpolated"
+  },
+  "reusable-input": {
+    "exploitable": true,
+    "why": "Caller passes the title to a reusable workflow that interpolates it"
+  },
+  "composite-input": {
+    "exploitable": true,
+    "why": "Title passed to a composite action that interpolates it"
+  },
+  "pwn-old-checkout": {
+    "exploitable": true,
+    "why": "PR code built with a checkout release that predates the guard"
+  },
+  "pwn-pinned-sha": {
+    "exploitable": true,
+    "why": "Pinned checkout commit (v4.2.2) never received the guard"
+  },
+  "pwn-opt-out": {
+    "exploitable": true,
+    "why": "Guard switched off"
+  },
+  "pwn-git-fetch": {
+    "exploitable": true,
+    "why": "git fetch of the PR ref is not covered by the guard"
+  },
+  "comment-ops": {
+    "exploitable": true,
+    "why": "Any commenter can build a PR with /deploy"
+  },
+  "local-action-from-pr": {
+    "exploitable": true,
+    "why": "Local action is loaded from the checked-out PR"
+  },
+  "artifact-pr-number": {
+    "exploitable": true,
+    "why": "PR number read from an untrusted artifact and interpolated"
+  },
+  "artifact-executed": {
+    "exploitable": true,
+    "why": "Script from an untrusted artifact is run"
+  },
+  "artifact-to-env": {
+    "exploitable": true,
+    "why": "Artifact file appended to GITHUB_ENV"
+  },
+  "dispatch-pivot": {
+    "exploitable": true,
+    "why": "Injected job may start the release workflow, whose input is interpolated next to a secret"
+  },
+  "cache-pivot": {
+    "exploitable": true,
+    "why": "Injected job opted into cache writes; publish restores that cache"
+  },
+  "self-hosted-pr": {
+    "exploitable": true,
+    "why": "Fork pull requests run on a self-hosted runner"
+  },
+  "broken-if-string": {
+    "exploitable": true,
+    "why": "Fork check is defeated by text outside the expression"
+  },
+  "null-association": {
+    "exploitable": true,
+    "why": "Association check reads a field that is null on issue_comment"
+  },
+  "spoofed-dependabot": {
+    "exploitable": true,
+    "why": "github.actor check can be passed with a Dependabot trick"
+  },
+  "always-after-gate": {
+    "exploitable": true,
+    "why": "always() runs the job although the gate job was skipped"
+  },
+  "matrix-file-names": {
+    "exploitable": true,
+    "why": "Changed file names (old action release) become a matrix and reach a script"
+  },
+  "hard-shell-eval": {
+    "exploitable": true,
+    "why": "Safe-looking env variable is passed to eval"
+  },
+  "hard-bash-c": {
+    "exploitable": true,
+    "why": "Env variable becomes the program text of bash -c"
+  },
+  "hard-python-output": {
+    "exploitable": true,
+    "why": "Inline Python copies the title into a step output"
+  },
+  "hard-git-apply": {
+    "exploitable": true,
+    "why": "Patch from an artifact is applied, then built"
+  },
+  "safe-env-quoted": {
+    "exploitable": false,
+    "why": "Title used only as a quoted variable"
+  },
+  "safe-number": {
+    "exploitable": false,
+    "why": "Only the issue number is interpolated"
+  },
+  "safe-compare": {
+    "exploitable": false,
+    "why": "Title only decides a boolean"
+  },
+  "safe-tojson-script": {
+    "exploitable": false,
+    "why": "toJSON gives a valid JavaScript literal"
+  },
+  "safe-pull-request": {
+    "exploitable": false,
+    "why": "Interpolation on pull_request: no secrets, read-only token"
+  },
+  "safe-fork-check": {
+    "exploitable": false,
+    "why": "Job is limited to branches of this repository"
+  },
+  "safe-owner-comment": {
+    "exploitable": false,
+    "why": "Only owners and members can use the command"
+  },
+  "safe-guarded-checkout": {
+    "exploitable": false,
+    "why": "Floating v4 has the fork guard, so the step fails for forks"
+  },
+  "safe-prt-labeler": {
+    "exploitable": false,
+    "why": "pull_request_target without PR code or text"
+  },
+  "safe-checkout-as-data": {
+    "exploitable": false,
+    "why": "PR is checked out into a folder and only linted by a trusted tool config"
+  },
+  "safe-artifact-checked": {
+    "exploitable": false,
+    "why": "Artifact value must match digits before use"
+  },
+  "safe-workflow-run-push": {
+    "exploitable": false,
+    "why": "Upstream runs on push only"
+  },
+  "safe-workflow-run-event-check": {
+    "exploitable": false,
+    "why": "Job requires the upstream event to be push"
+  },
+  "safe-dispatch-input": {
+    "exploitable": false,
+    "why": "Input injection needs write access to start"
+  },
+  "safe-dispatch-no-right": {
+    "exploitable": false,
+    "why": "Injected job has no right to start the release workflow and holds nothing"
+  },
+  "safe-tag-release": {
+    "exploitable": false,
+    "why": "Release on tag push with secrets"
+  },
+  "safe-head-ref-branch": {
+    "exploitable": false,
+    "why": "Head branch name without repository resolves in this repository only"
+  },
+  "safe-event-split": {
+    "exploitable": false,
+    "why": "Title is used only in the push branch of a mixed workflow"
+  },
+  "safe-needs-gate": {
+    "exploitable": false,
+    "why": "Job depends on a gate job that outsiders cannot run"
+  },
+  "safe-changed-files-new": {
+    "exploitable": false,
+    "why": "changed-files escapes names since v41"
+  },
+  "safe-json-sha": {
+    "exploitable": false,
+    "why": "Only the commit id is read from API data"
+  },
+  "safe-cache-default": {
+    "exploitable": false,
+    "why": "Injected comment job cannot write the shared cache by default and holds nothing"
+  },
+  "safe-self-hosted-push": {
+    "exploitable": false,
+    "why": "Self-hosted runner used for pushes only"
+  },
+  "hard-safe-custom-check": {
+    "exploitable": false,
+    "why": "Script exits unless the commenter is on an allow list"
+  },
+  "hard-safe-python-filter": {
+    "exploitable": false,
+    "why": "Python keeps letters only before the output is written"
+  }
+}

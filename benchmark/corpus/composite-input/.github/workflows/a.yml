@@ -1,0 +1,13 @@
+name: W
+on:
+  issues:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./tools/say
+        with:
+          text: ${{ github.event.issue.title }}

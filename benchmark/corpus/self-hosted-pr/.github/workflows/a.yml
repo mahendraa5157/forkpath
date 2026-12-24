@@ -1,0 +1,11 @@
+name: W
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@v7
+      - run: make test

@@ -1,0 +1,18 @@
+name: W
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: dawidd6/action-download-artifact@v11
+      - id: n
+        run: |
+          N="$(cat pr.txt)"
+          [[ "$N" =~ ^[0-9]+$ ]] || exit 1
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+      - run: gh pr comment ${{ steps.n.outputs.n }} --body ok

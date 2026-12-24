@@ -1,0 +1,10 @@
+name: Triage
+on:
+  issues:
+permissions:
+  actions: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event.issue.title }}"

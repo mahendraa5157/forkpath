@@ -1,0 +1,16 @@
+name: W
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with: {name: pr, run-id: "${{ github.event.workflow_run.id }}", github-token: "${{ github.token }}"}
+      - id: n
+        run: echo "n=$(cat pr.txt)" >> "$GITHUB_OUTPUT"
+      - run: gh pr comment ${{ steps.n.outputs.n }} --body ok

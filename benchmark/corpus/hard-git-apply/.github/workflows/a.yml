@@ -1,0 +1,17 @@
+name: W
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dawidd6/action-download-artifact@v11
+        with:
+          path: /tmp/in
+      - run: git apply /tmp/in/fix.patch
+      - run: npm ci

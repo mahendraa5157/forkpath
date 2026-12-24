@@ -1,0 +1,16 @@
+name: W
+on:
+  issues:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - id: one
+        env: {T: "${{ github.event.issue.title }}"}
+        run: echo "v=$T" >> "$GITHUB_OUTPUT"
+      - id: two
+        env: {T: "${{ steps.one.outputs.v }}"}
+        run: echo "v=prefix-$T" >> "$GITHUB_OUTPUT"
+      - run: ./notify.sh "${{ steps.two.outputs.v }}"

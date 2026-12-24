@@ -1,0 +1,16 @@
+name: W
+on:
+  issue_comment:
+permissions:
+  contents: read
+jobs:
+  main:
+    if: contains(github.event.comment.body, '/deploy')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/pull/${{ github.event.issue.number }}/merge
+      - run: make deploy
+        env:
+          KEY: ${{ secrets.DEPLOY_KEY }}

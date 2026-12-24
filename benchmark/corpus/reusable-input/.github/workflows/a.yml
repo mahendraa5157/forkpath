@@ -1,0 +1,9 @@
+name: A
+on: issues
+permissions:
+  contents: write
+jobs:
+  call:
+    uses: ./.github/workflows/lib.yml
+    with:
+      text: ${{ github.event.issue.title }}

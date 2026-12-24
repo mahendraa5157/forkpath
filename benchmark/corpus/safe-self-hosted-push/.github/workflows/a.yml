@@ -1,0 +1,10 @@
+name: W
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  main:
+    runs-on: [self-hosted]
+    steps:
+      - run: make

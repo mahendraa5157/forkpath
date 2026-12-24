@@ -1,0 +1,14 @@
+name: W
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  main:
+    if: github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: dawidd6/action-download-artifact@v11
+      - run: bash deploy.sh

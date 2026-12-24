@@ -1,0 +1,11 @@
+name: W
+on:
+  issue_comment:
+permissions:
+  contents: write
+jobs:
+  main:
+    if: contains(fromJSON('["OWNER", "MEMBER"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event.comment.body }}"

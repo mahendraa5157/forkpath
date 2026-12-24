@@ -1,0 +1,15 @@
+name: W
+on:
+  workflow_dispatch:
+    inputs:
+      v:
+        type: string
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: ./release.sh ${{ inputs.v }}
+        env:
+          T: ${{ secrets.NPM_TOKEN }}

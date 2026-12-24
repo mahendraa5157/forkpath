@@ -1,0 +1,13 @@
+name: W
+on:
+  issue_comment:
+permissions:
+  issues: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const b = `${{ github.event.comment.body }}`

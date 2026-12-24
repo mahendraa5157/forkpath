@@ -1,0 +1,11 @@
+name: Lib
+on:
+  workflow_call:
+    inputs:
+      text:
+        type: string
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ inputs.text }}"

@@ -1,0 +1,12 @@
+name: W
+on:
+  issues:
+permissions:
+  contents: write
+env:
+  TITLE: ${{ github.event.issue.title }}
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ env.TITLE }}"

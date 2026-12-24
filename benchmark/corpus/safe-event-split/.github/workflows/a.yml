@@ -1,0 +1,12 @@
+name: W
+on:
+  push:
+  issues:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - if: github.event_name == 'push'
+        run: echo "${{ github.event.issue.title }}"

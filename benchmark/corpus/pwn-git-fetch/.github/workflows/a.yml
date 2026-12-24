@@ -1,0 +1,14 @@
+name: W
+on:
+  pull_request_target:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          git fetch origin pull/${{ github.event.number }}/head:pr
+          git checkout pr
+      - run: npm ci

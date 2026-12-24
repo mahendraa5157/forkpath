@@ -1,0 +1,11 @@
+name: W
+on:
+  issue_comment:
+permissions:
+  contents: write
+jobs:
+  main:
+    if: github.event.pull_request.author_association != 'NONE'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event.comment.body }}"

@@ -62,7 +62,7 @@ max-complexity = 15
 
 [tool.mypy]
 strict = true
-files = ["src"]
+files = ["src", "benchmark"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

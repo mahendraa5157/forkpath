@@ -1,0 +1,14 @@
+name: W
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: make release
+        env:
+          T: ${{ secrets.NPM_TOKEN }}

@@ -1,0 +1,12 @@
+name: W
+on:
+  issues:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: console.log(${{ toJSON(github.event.issue.title) }})

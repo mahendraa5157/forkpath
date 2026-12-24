@@ -1,0 +1,10 @@
+name: W
+on:
+  issues:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh issue view ${{ github.event.issue.number }}

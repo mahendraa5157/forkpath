@@ -1,0 +1,15 @@
+name: W
+on:
+  issues:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - id: s
+        env: {T: "${{ github.event.issue.title }}"}
+        run: |
+          CLEAN=$(python3 -c 'import os,re;print(re.sub("[^a-z]","",os.environ["T"]))' "$T")
+          echo "t=$CLEAN" >> "$GITHUB_OUTPUT"
+      - run: echo "${{ steps.s.outputs.t }}"

@@ -1,0 +1,16 @@
+name: W
+on:
+  issue_comment:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - id: pr
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const pr = await github.rest.pulls.get({...context.repo, pull_number: context.issue.number})
+            return pr.data
+      - run: echo ${{ fromJSON(steps.pr.outputs.result).head.sha }}

@@ -1,0 +1,13 @@
+name: W
+on:
+  issue_comment:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - id: pr
+        run: echo "t=$(gh pr view "$N" --json title --jq .title)" >> "$GITHUB_OUTPUT"
+        env: {N: "${{ github.event.issue.number }}", GH_TOKEN: "${{ github.token }}"}
+      - run: echo "Working on ${{ steps.pr.outputs.t }}"

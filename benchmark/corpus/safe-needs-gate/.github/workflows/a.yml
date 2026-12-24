@@ -1,0 +1,15 @@
+name: A
+on: issue_comment
+permissions:
+  contents: write
+jobs:
+  gate:
+    if: github.event.comment.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+  work:
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event.comment.body }}"

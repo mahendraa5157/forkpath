@@ -1,0 +1,17 @@
+name: W
+on:
+  issues:
+permissions:
+  contents: write
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - id: p
+        shell: python
+        env: {T: "${{ github.event.issue.title }}"}
+        run: |
+          import os
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("title=" + os.environ["T"])
+      - run: echo "${{ steps.p.outputs.title }}"

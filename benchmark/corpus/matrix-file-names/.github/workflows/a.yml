@@ -1,0 +1,22 @@
+name: A
+on: pull_request_target
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      files: ${{ steps.c.outputs.all_changed_files }}
+    steps:
+      - id: c
+        uses: tj-actions/changed-files@v40
+        with:
+          json: true
+  lint:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        file: ${{ fromJSON(needs.list.outputs.files) }}
+    steps:
+      - run: echo "lint ${{ matrix.file }}"
