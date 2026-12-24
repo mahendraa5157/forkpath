@@ -82,6 +82,15 @@ _EXEC = re.compile(
     )""",
     re.X | re.I | re.M,
 )
+_SINGLE_QUOTED = re.compile(r"'[^']*'")
+# Programs given as text: the first argument is code, so a tainted variable in it runs.
+_CODE_ARG = re.compile(
+    r"""\b(?:bash|sh|zsh|dash|python3?|node|perl|ruby|pwsh)\s+(?:-\w+\s+){0,5}?-\w*[ce]\s+
+        ("[^"]*"|\S+)
+      |\b(?:eval|Invoke-Expression|iex)\s+(.*)""",
+    re.X | re.I,
+)
+_PATCH = re.compile(r"\bgit\s+(?:apply|am)\b|\bpatch\s+-")
 _NO_SCRIPTS = re.compile(r"\b(?:npm|pnpm|yarn|bun)\s+(?:i|ci|install)\b.*--ignore-scripts")
 _FETCH = re.compile(
     r"\bgh\s+pr\s+checkout\b|\bgit\s+(?:fetch|pull)\b[^\n]*(?:refs/)?pull/[^\n]*?(?:head|merge)"
@@ -110,6 +119,9 @@ class ScriptFacts:
     executes: list[tuple[int, str]] = field(default_factory=list)
     fetches: list[tuple[int, Taints]] = field(default_factory=list)  # checks out PR code
     artifact_line: int | None = None
+    evaluates: list[tuple[int, Taints]] = field(default_factory=list)  # variables run as code
+    patches: list[tuple[int, str]] = field(default_factory=list)  # applies a patch file
+    truncated: bool = False
 
 
 @dataclass(slots=True)
@@ -120,6 +132,13 @@ class Surroundings:
     env: dict[str, Taints]
     files: Taints = ()  # attacker files present in the workspace
     git: Taints = ()  # attacker commits present in the checkout
+
+
+def is_oversized(text: str) -> bool:
+    lines = text.split("\n")
+    return len(lines) > limits.MAX_SCRIPT_LINES or any(
+        len(line) > limits.MAX_SCRIPT_LINE_CHARS for line in lines
+    )
 
 
 def lines_of(text: str) -> Iterator[tuple[int, str]]:
@@ -181,10 +200,12 @@ class _Reader:
             elif target:
                 self._write(target, line[: redirect.start()] if redirect else line, number)
             self._commands(line, number)
+            self._evaluates(line, number)
             self._variables(line)
         if open_value:
             self.facts.writes.append(Write(open_value[0], open_value[1], pending, open_value[3]))
         self._effects(logical)
+        self.facts.truncated = is_oversized(text)
         return self.facts
 
     def _write(self, target: str, body: str, number: int) -> None:
@@ -200,6 +221,16 @@ class _Reader:
         if match := _SET_COMMAND.search(line):
             target = "OUTPUT" if match[1].lower() == "output" else "ENV"
             self.facts.writes.append(Write(target, match[2], self.fragment(match[3]), number))
+
+    def _evaluates(self, line: str, number: int) -> None:
+        """``eval "$X"`` and ``bash -c "$X"``. Single quotes keep a variable from expanding."""
+        match = _CODE_ARG.search(_SINGLE_QUOTED.sub("''", line))
+        if match is None:
+            return
+        names = {m[1] for m in _VAR.finditer(match[1] or match[2] or "")}
+        found = taint.merge(*(self.vars.get(n, ()) for n in sorted(names)))
+        if text := taint.of_kind(found, Kind.TEXT):
+            self.facts.evaluates.append((number, text))
 
     def _variables(self, line: str) -> None:
         if match := _WHITELIST.search(line):
@@ -218,6 +249,8 @@ class _Reader:
                 refs = taint.of_kind(self.fragment(line), Kind.REF)
                 if refs:
                     self.facts.fetches.append((number, refs))
+            if _PATCH.search(line):
+                self.facts.patches.append((number, line))
             if self.facts.artifact_line is None and _ARTIFACT.search(line):
                 self.facts.artifact_line = number
             command = _EXEC.search(line)

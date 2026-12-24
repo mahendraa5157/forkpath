@@ -40,11 +40,13 @@ class Token:
     everything: bool = False
 
 
-def token(workflow: Workflow, job: Job, caller: Node | None = None) -> Token:
+def token(workflow: Workflow, job: Job, caller: Node | None = None, default: str = "") -> Token:
     node = job.permissions if job.permissions is not None else workflow.permissions
     if node is None:
         node = caller
     if node is None:
+        if default == "write":
+            return Token(frozenset(_WRITE_IMPACT) - {"id-token"}, declared=False)
         return Token(frozenset(), declared=False)
     if isinstance(node, Map):
         granted = {k.value for k, v in node.entries if scalar_text(v) == "write"}
@@ -90,13 +92,11 @@ def impacts(
         if names:
             text = "all secrets" if "*" in names else "secrets " + ", ".join(names[:8])
             found.append(Impact(f"steal {text}", Severity.CRITICAL))
-        rights = token(workflow, job, caller)
+        rights = token(workflow, job, caller, settings.default_token)
         found += [Impact(*_WRITE_IMPACT[s]) for s in sorted(rights.write) if s in _WRITE_IMPACT]
-        if not rights.declared and settings.default_token != "read":  # noqa: S105
-            certain = settings.default_token == "write"  # noqa: S105
-            severity = Severity.CRITICAL if certain else Severity.MEDIUM
+        if not rights.declared and settings.default_token == "unknown":  # noqa: S105
             text = "push code, if the repository's default token is read/write"
-            found.append(Impact(text, severity, assumed=not certain))
+            found.append(Impact(text, Severity.MEDIUM, assumed=True))
     return sorted(found, key=lambda i: -i.severity)
 
 

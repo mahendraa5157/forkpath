@@ -27,6 +27,7 @@ DISPATCH = "dispatch-injection"
 CHECKOUT = "checkout"
 ARTIFACT = "artifact"
 ENV_FILE = "env-file"
+EVALUATED = "eval of a variable"
 
 _SCRIPT = "actions/github-script"
 _GUARDED_EVENTS = frozenset({"pull_request_target", "workflow_run"})
@@ -167,25 +168,28 @@ class Engine:
         self.call_outputs: dict[str, dict[str, Taints]] = {}
         self.job_outputs: dict[JobKey, dict[str, Taints]] = {}
         self.used_actions: set[str] = set()
-        self.limited: set[Loc] = set()
+        self.limited: dict[Loc, str] = {}
         self._reach: dict[tuple[str, str, str], Gates | None] = {}
 
     # -- whole repository -----------------------------------------------------------------
 
     def run(self) -> list[Fact]:
+        settled = False
         for _ in range(limits.MAX_FIXPOINT_ROUNDS):
             before = self._snapshot()
             self.facts, self._reach = [], {}
             for workflow in self.repo.workflows.values():
                 self._workflow(workflow)
-            if self._snapshot() == before:
+            settled = self._snapshot() == before
+            if settled:
                 break
+        if not settled:
+            self.limited[Loc(".", 1)] = "workflows call each other too deeply; analysis cut short"
         for action in self.repo.actions.values():
             if action.path not in self.used_actions:
                 self._orphan_action(action)
         self.repo.diagnostics += [
-            Diagnostic(loc, "job calls too many composite actions; analysis cut short")
-            for loc in sorted(self.limited)
+            Diagnostic(loc, message) for loc, message in sorted(self.limited.items())
         ]
         self.facts = _unique(self.facts)
         return self.facts
@@ -434,6 +438,12 @@ class JobWalker:
             self.scope.resolve, self.scope.env, self._readable(step, node.value), self._git_taint()
         )
         facts = scripts.read_shell(node.value, around)
+        if facts.truncated:
+            self.engine.limited[step.loc] = "script is too large to analyse fully"
+        for line, taints in facts.evaluates:
+            loc = Loc(step.loc.path, _script_line(node, line))
+            if fact := self._record(INJECTION, loc, step, taints, live, EVALUATED):
+                fact.runs_at, fact.runs = loc, "a variable is executed as code"
         env = dict(env)
         for write in facts.writes:
             loc = Loc(step.loc.path, _script_line(node, write.line))
@@ -453,11 +463,19 @@ class JobWalker:
         if facts.artifact_line is not None:
             loc = Loc(step.loc.path, _script_line(node, facts.artifact_line))
             self._artifact(step, live, loc, "")
+        self._apply_patches(facts, step)
         for line, command in facts.executes:
             self._executes(
                 step, live, Loc(step.loc.path, _script_line(node, line)), command, node.value
             )
         return env
+
+    def _apply_patches(self, facts: scripts.ScriptFacts, step: Step) -> None:
+        """Applying an attacker's patch moves their content into the workspace root."""
+        for _, line in facts.patches:
+            for tree in list(self.trees.values()):
+                if tree.where and _mentions_tree(tree.where, line, step):
+                    self.trees["."] = Tree("", tree.taints, tree.live, tree.fact, tree.is_artifact)
 
     def _env_write(self, step: Step, live: Live, write: scripts.Write, loc: Loc) -> None:
         risky = (
@@ -633,7 +651,8 @@ class JobWalker:
         self.engine.used_actions.add(action.path)
         self.calls += 1
         if self.calls > limits.MAX_ACTION_CALLS_PER_JOB:
-            self.engine.limited.add(self.job.loc)
+            message = "job calls too many composite actions; analysis cut short"
+            self.engine.limited[self.job.loc] = message
             return
         inputs = {k: self.scope.value(v) for k, v in action.defaults.items()}
         for key, value in step.with_.entries if step.with_ else []:

@@ -406,6 +406,57 @@ def test_dispatch_pivot_needs_actions_write() -> None:
     assert outsider(check(a=without, r=RELEASE)) == ["medium"]
 
 
+def test_repository_dispatch_pivot() -> None:
+    target = """
+        name: Sync
+        on: repository_dispatch
+        permissions: {contents: read}
+        jobs:
+          s:
+            runs-on: x
+            steps:
+              - run: ./sync ${{ github.event.client_payload.ref }}
+                env: {T: "${{ secrets.KEY }}"}
+        """
+    result = check(a=steps("issues", f"- run: echo {TITLE}"), r=target)
+    assert any("KEY" in p.title for p in result.paths)
+
+
+@pytest.mark.parametrize(
+    ("script", "found"),
+    [
+        ('eval "echo $T"', True),
+        ('bash -c "$T"', True),
+        ("bash -euo pipefail -c $T", False),  # option with a value: a known gap
+        ("bash -c 'echo \"$T\"'", False),
+        ("python3 -c 'import sys' \"$T\"", False),
+        ('echo "$T"', False),
+    ],
+)
+def test_variables_run_as_code(script: str, found: bool) -> None:
+    body = f"- env:\n    T: {TITLE}\n  run: |\n    {script}"
+    assert bool(severities(check(a=steps("issues", body)), "FP001")) is found
+
+
+def test_patch_from_artifact_taints_the_workspace() -> None:
+    fetch = "- uses: dawidd6/action-download-artifact@v6\n  with: {path: /tmp/in}\n"
+    unused = check(ci=UPSTREAM, b=steps(RUN, fetch + "- run: npm ci"))
+    applied = check(ci=UPSTREAM, b=steps(RUN, fetch + "- run: git apply /tmp/in/x\n- run: npm ci"))
+    assert (outsider(unused), outsider(applied)) == ([], ["critical"])
+
+
+def test_every_caller_of_a_reusable_workflow_counts() -> None:
+    call = (
+        "on: issues\npermissions: {{contents: {0}}}\njobs:\n  c:\n"
+        "    uses: ./.github/workflows/lib.yml\n    with:\n      title: "
+        + TITLE.replace("{", "{{").replace("}", "}}")
+        + "\n"
+    )
+    assert outsider(check(a=call.format("read"), b=call.format("write"), lib=CALLEE)) == [
+        "critical"
+    ]
+
+
 def test_choice_inputs_are_not_free_text() -> None:
     limited = RELEASE.replace("{v: {}}", "{v: {type: choice, options: [a]}}")
     assert severities(check(r=limited), "FP005") == []

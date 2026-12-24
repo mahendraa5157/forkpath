@@ -13,6 +13,7 @@ from forkpath.jobflow import (
     CHECKOUT,
     DISPATCH,
     ENV_FILE,
+    EVALUATED,
     INJECTION,
     Engine,
     Fact,
@@ -82,6 +83,8 @@ def _severity(fact: Fact, gates: list[Gate]) -> Severity:
 
 def _message(fact: Fact) -> str:
     sources = ", ".join(t.source for t in fact.taints)
+    if fact.detail == EVALUATED:
+        return f"A shell variable holding attacker-chosen text ({sources}) is executed as code."
     if fact.kind == INJECTION:
         return f"{fact.detail} puts attacker-chosen text ({sources}) into a script."
     if fact.kind == DISPATCH:
@@ -115,6 +118,11 @@ def variable_name(expression: str) -> str:
 
 
 def _fix(fact: Fact) -> str:
+    if fact.detail == EVALUATED:
+        return (
+            "Do not build commands from untrusted text. Call the program directly and pass the\n"
+            "value as one quoted argument:\n  printf '%s\\n' \"$VALUE\""
+        )
     if fact.kind in (INJECTION, DISPATCH):
         name = variable_name(fact.detail)
         return (

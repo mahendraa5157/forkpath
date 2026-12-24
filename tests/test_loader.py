@@ -65,6 +65,13 @@ def test_symlinks_are_reported_not_followed(make_repo: MakeRepo, tmp_path: Path)
     assert [d.message for d in repo.diagnostics] == ["symlink not followed"]
 
 
+def test_symlinked_workflow_folder_is_not_a_clean_scan(tmp_path: Path) -> None:
+    (tmp_path / "real").mkdir()
+    (tmp_path / ".github").mkdir()
+    (tmp_path / ".github/workflows").symlink_to(tmp_path / "real")
+    assert [d.fatal for d in load(tmp_path).diagnostics] == [True]
+
+
 def test_bad_files_are_diagnosed(make_repo: MakeRepo, monkeypatch: pytest.MonkeyPatch) -> None:
     root = make_repo(
         {"bad.yml": "a: [", "nojobs.yml": "on: push\n", "list.yml": "- a\n", "ok.yml": MINIMAL}

@@ -67,13 +67,16 @@ class PathFinder:
 
     # -- lookups --------------------------------------------------------------------------
 
-    def _callers(self) -> dict[str, tuple[Workflow, Job]]:
-        found: dict[str, tuple[Workflow, Job]] = {}
+    def _callers(self) -> dict[str, list[Node | None]]:
+        """Token permissions each calling job hands to a reusable workflow."""
+        found: dict[str, list[Node | None]] = {}
         for workflow in self.repo.workflows.values():
             for job in workflow.jobs.values():
                 callee = self.repo.workflow_at(job.uses.value) if job.uses else None
                 if callee:
-                    found.setdefault(callee.path, (workflow, job))
+                    declared = job.permissions is not None
+                    passed = job.permissions if declared else workflow.permissions
+                    found.setdefault(callee.path, []).append(passed)
         return found
 
     def _job(self, key: JobKey) -> tuple[Workflow, Job] | None:
@@ -86,11 +89,17 @@ class PathFinder:
         if found is None:
             return []
         workflow, job = found
-        caller: Node | None = None
-        if workflow.path in self.callers:
-            outer, call = self.callers[workflow.path]
-            caller = call.permissions if call.permissions is not None else outer.permissions
-        return capabilities.impacts(workflow, job, state.event, self.settings, caller)
+        merged: dict[str, Impact] = {}
+        for caller in self.callers.get(workflow.path, [None]):
+            for impact in capabilities.impacts(workflow, job, state.event, self.settings, caller):
+                merged.setdefault(impact.text, impact)
+        return sorted(merged.values(), key=lambda i: -i.severity)
+
+    def _rights(self, workflow: Workflow, job: Job) -> frozenset[str]:
+        default = self.settings.default_token
+        callers = self.callers.get(workflow.path, [None])
+        granted = (capabilities.token(workflow, job, c, default).write for c in callers)
+        return frozenset[str]().union(*granted)
 
     # -- outsider paths -------------------------------------------------------------------
 
@@ -193,7 +202,7 @@ class PathFinder:
         self, state: _State, workflow: Workflow, job: Job
     ) -> Iterator[tuple[_State, list[PathStep]]]:
         """GITHUB_TOKEN may start workflow_dispatch and repository_dispatch runs."""
-        rights = capabilities.token(workflow, job).write
+        rights = self._rights(workflow, job)
         for fact in self.dispatch:
             target = self.repo.workflows.get(fact.job[0])
             if target is None or fact.job == state.job or fact.runs_at is None:

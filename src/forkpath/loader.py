@@ -51,6 +51,11 @@ def _discover(repo: Repo, root: Path) -> list[tuple[Path, bool]]:
     seen = 0
     for folder, dirs, files in os.walk(root, followlinks=False):
         here = Path(folder)
+        for name in dirs:
+            linked = (here / name).is_symlink()
+            if linked and (here, name) in ((root, ".github"), (root / ".github", "workflows")):
+                loc = Loc((here / name).relative_to(root).as_posix(), 1)
+                repo.diagnostics.append(Diagnostic(loc, "symlink not followed"))
         dirs[:] = sorted(d for d in dirs if d not in _SKIP_DIRS and not (here / d).is_symlink())
         seen += len(files) + len(dirs)
         if seen > limits.MAX_DIR_ENTRIES:

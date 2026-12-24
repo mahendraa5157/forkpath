@@ -112,6 +112,14 @@ def test_composite_fan_out_is_bounded() -> None:
     assert any("too many composite actions" in d.message for d in repo.diagnostics)
 
 
+def test_padding_cannot_hide_a_script() -> None:
+    """Content past the analysis limit makes the scan incomplete instead of clean."""
+    body = "- run: |\n" + "    true\n" * (limits.MAX_SCRIPT_LINES + 1) + "    make"
+    repo = repo_of(a=steps("issues", body))
+    analyse(repo)
+    assert [d.message for d in repo.diagnostics] == ["script is too large to analyse fully"]
+
+
 def test_path_limit_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(limits, "MAX_PATHS", 2)
     body = "\n".join("- run: echo ${{ github.event.issue.title }}" for _ in range(5))
