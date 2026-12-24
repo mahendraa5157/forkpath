@@ -6,18 +6,10 @@ import re
 from collections.abc import Iterator
 
 from forkpath import capabilities, knowledge
+from forkpath.engine import Engine
 from forkpath.expressions import contexts, find, parse
+from forkpath.facts import ARTIFACT, CHECKOUT, DISPATCH, ENV_FILE, EVALUATED, INJECTION, Fact
 from forkpath.findings import Finding, Severity
-from forkpath.jobflow import (
-    ARTIFACT,
-    CHECKOUT,
-    DISPATCH,
-    ENV_FILE,
-    EVALUATED,
-    INJECTION,
-    Engine,
-    Fact,
-)
 from forkpath.model import Job, Loc, Repo, Step, Workflow
 from forkpath.scenario import Gate, is_always_true_string
 from forkpath.yamltree import Node, Scalar, scalar_text, scalars

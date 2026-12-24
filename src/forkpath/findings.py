@@ -6,7 +6,7 @@ import hashlib
 from dataclasses import dataclass, field
 from enum import IntEnum
 
-from forkpath.jobflow import Fact, JobKey
+from forkpath.facts import Fact, JobKey
 from forkpath.model import Loc
 from forkpath.scenario import Gate
 from forkpath.taint import Hop

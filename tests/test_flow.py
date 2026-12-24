@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 from helpers import check, job, outsider, severities, steps
 
-from forkpath.jobflow import Settings
+from forkpath.facts import Settings
 
 TITLE = "${{ github.event.issue.title }}"
 
@@ -455,6 +455,68 @@ def test_every_caller_of_a_reusable_workflow_counts() -> None:
     assert outsider(check(a=call.format("read"), b=call.format("write"), lib=CALLEE)) == [
         "critical"
     ]
+
+
+def test_number_field_of_an_attacker_file_is_not_a_number() -> None:
+    body = """
+        - uses: dawidd6/action-download-artifact@v6
+        - id: n
+          run: |
+            echo "a=$(jq .pull_request.number event.json)" >> $GITHUB_OUTPUT
+            echo "b=$(cat event.json)" >> $GITHUB_OUTPUT
+        - run: echo ${{ steps.n.outputs.a }}
+        - run: echo ${{ fromJSON(steps.n.outputs.b).number }}
+        """
+    assert severities(check(ci=UPSTREAM, b=steps(RUN, body)), "FP001") == ["high", "high"]
+
+
+def test_event_file_fields() -> None:
+    body = """
+        - id: n
+          run: |
+            echo "t=$(jq -r .issue.title "$GITHUB_EVENT_PATH")" >> $GITHUB_OUTPUT
+            echo "n=$(jq -r .issue.number "$GITHUB_EVENT_PATH")" >> $GITHUB_OUTPUT
+        - run: echo ${{ steps.n.outputs.t }}
+        - run: echo ${{ steps.n.outputs.n }}
+        """
+    result = check(a=steps("issues", body))
+    assert [f.loc.line for f in result.findings if f.rule == "FP001"] == [11]
+
+
+def test_scheduled_api_data_is_reported_low() -> None:
+    body = "- id: i\n  uses: octokit/request-action@v2\n- run: echo '${{ steps.i.outputs.data }}'"
+    assert severities(check(a=steps("{schedule: [{cron: '0 0 * * *'}]}", body)), "FP001") == ["low"]
+
+
+@pytest.mark.parametrize(("style", "count"), [("shell", 0), ("escape", 0), ("json", 1), ("csv", 1)])
+def test_paths_filter_quoting(style: str, count: int) -> None:
+    body = f"- id: f\n  uses: dorny/paths-filter@v3\n  with: {{list-files: {style}}}\n"
+    body += "- run: echo ${{ steps.f.outputs.x_files }}"
+    assert len(severities(check(a=steps("pull_request_target", body)), "FP001")) == count
+
+
+def test_file_counts_are_harmless() -> None:
+    body = "- id: c\n  uses: tj-actions/changed-files@v40\n- run: echo ${{ steps.c.outputs.all_changed_files_count }}"
+    assert severities(check(a=steps("pull_request_target", body)), "FP001") == []
+
+
+def test_reset_inside_a_branch_does_not_clean_a_variable() -> None:
+    body = f"""
+        - id: a
+          env: {{T: "{TITLE}"}}
+          run: |
+            X="$T"
+            if [ -z "$X" ]; then
+              X=""
+            fi
+            Y="$T"
+            Y=""
+            echo "x=$X" >> $GITHUB_OUTPUT
+            echo "y=$Y" >> $GITHUB_OUTPUT
+        - run: echo ${{{{ steps.a.outputs.x }}}}
+        - run: echo ${{{{ steps.a.outputs.y }}}}
+        """
+    assert len(severities(check(a=steps("issues", body)), "FP001")) == 1
 
 
 def test_choice_inputs_are_not_free_text() -> None:

@@ -6,8 +6,8 @@ from dataclasses import dataclass
 
 from forkpath import knowledge
 from forkpath.expressions import contexts, find
+from forkpath.facts import Settings
 from forkpath.findings import Severity
-from forkpath.jobflow import Settings
 from forkpath.model import Job, Workflow
 from forkpath.yamltree import Map, Node, Scalar, items, scalar_text, scalars
 

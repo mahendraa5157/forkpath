@@ -26,6 +26,14 @@
     "recall": 0.867,
     "f1": 0.684
    },
+   "zizmor (high, without unpinned-uses)": {
+    "tp": 25,
+    "fp": 18,
+    "fn": 5,
+    "precision": 0.581,
+    "recall": 0.833,
+    "f1": 0.685
+   },
    "actionlint (untrusted input)": {
     "tp": 8,
     "fp": 8,
@@ -100,6 +108,35 @@
      "env-indirection",
      "hard-python-output",
      "hard-shell-eval",
+     "step-output-chain"
+    ]
+   },
+   "zizmor (high, without unpinned-uses)": {
+    "false_positives": [
+     "hard-safe-custom-check",
+     "safe-artifact-checked",
+     "safe-cache-default",
+     "safe-changed-files-new",
+     "safe-checkout-as-data",
+     "safe-dispatch-input",
+     "safe-dispatch-no-right",
+     "safe-event-split",
+     "safe-fork-check",
+     "safe-guarded-checkout",
+     "safe-head-ref-branch",
+     "safe-json-sha",
+     "safe-needs-gate",
+     "safe-owner-comment",
+     "safe-pull-request",
+     "safe-tojson-script",
+     "safe-workflow-run-event-check",
+     "safe-workflow-run-push"
+    ],
+    "missed": [
+     "env-indirection",
+     "hard-python-output",
+     "hard-shell-eval",
+     "self-hosted-pr",
      "step-output-chain"
     ]
    },
@@ -188,12 +225,12 @@
     },
     "held_out": {
      "forkpath": {
-      "tp": 89,
-      "fp": 4,
-      "fn": 20,
-      "precision": 0.957,
-      "recall": 0.817,
-      "f1": 0.881
+      "tp": 98,
+      "fp": 2,
+      "fn": 11,
+      "precision": 0.98,
+      "recall": 0.899,
+      "f1": 0.938
      },
      "zizmor": {
       "tp": 108,
@@ -220,12 +257,12 @@
       "f1": 0.575
      },
      "forkpath, all files": {
-      "tp": 89,
-      "fp": 4,
-      "fn": 21,
-      "precision": 0.957,
-      "recall": 0.809,
-      "f1": 0.877
+      "tp": 98,
+      "fp": 2,
+      "fn": 12,
+      "precision": 0.98,
+      "recall": 0.891,
+      "f1": 0.933
      }
     }
    },
@@ -1082,16 +1119,8 @@
     "held_out/forkpath": {
      "false_positives": [
       [
-       ".github/workflows/simple2.yml",
-       33
-      ],
-      [
-       ".github/workflows/test2.yml",
-       49
-      ],
-      [
-       ".github/workflows/test2.yml",
-       61
+       ".github/workflows/slash_command1.yml",
+       19
       ],
       [
        ".github/workflows/test4.yml",
@@ -1128,24 +1157,8 @@
        11
       ],
       [
-       ".github/workflows/schedule_remote_code_injection.yml",
-       18
-      ],
-      [
        ".github/workflows/self_needs.yml",
        20
-      ],
-      [
-       ".github/workflows/slash_command2.yml",
-       20
-      ],
-      [
-       ".github/workflows/test11.yml",
-       54
-      ],
-      [
-       ".github/workflows/test11.yml",
-       55
       ],
       [
        ".github/workflows/test12.yml",
@@ -1154,26 +1167,6 @@
       [
        ".github/workflows/test13.yml",
        12
-      ],
-      [
-       ".github/workflows/test15.yml",
-       13
-      ],
-      [
-       ".github/workflows/test15.yml",
-       21
-      ],
-      [
-       ".github/workflows/test15.yml",
-       28
-      ],
-      [
-       ".github/workflows/test15.yml",
-       36
-      ],
-      [
-       ".github/workflows/test18.yml",
-       16
       ],
       [
        ".github/workflows/untrusted_checkout1.yml",
@@ -1675,16 +1668,8 @@
     "held_out/forkpath, all files": {
      "false_positives": [
       [
-       ".github/workflows/simple2.yml",
-       33
-      ],
-      [
-       ".github/workflows/test2.yml",
-       49
-      ],
-      [
-       ".github/workflows/test2.yml",
-       61
+       ".github/workflows/slash_command1.yml",
+       19
       ],
       [
        ".github/workflows/test4.yml",
@@ -1725,24 +1710,8 @@
        11
       ],
       [
-       ".github/workflows/schedule_remote_code_injection.yml",
-       18
-      ],
-      [
        ".github/workflows/self_needs.yml",
        20
-      ],
-      [
-       ".github/workflows/slash_command2.yml",
-       20
-      ],
-      [
-       ".github/workflows/test11.yml",
-       54
-      ],
-      [
-       ".github/workflows/test11.yml",
-       55
       ],
       [
        ".github/workflows/test12.yml",
@@ -1751,26 +1720,6 @@
       [
        ".github/workflows/test13.yml",
        12
-      ],
-      [
-       ".github/workflows/test15.yml",
-       13
-      ],
-      [
-       ".github/workflows/test15.yml",
-       21
-      ],
-      [
-       ".github/workflows/test15.yml",
-       28
-      ],
-      [
-       ".github/workflows/test15.yml",
-       36
-      ],
-      [
-       ".github/workflows/test18.yml",
-       16
       ],
       [
        ".github/workflows/untrusted_checkout1.yml",
@@ -2031,8 +1980,8 @@
  },
  "speed": {
   "workflows": 97,
-  "forkpath_seconds": 0.24,
-  "zizmor_seconds": 0.33,
+  "forkpath_seconds": 0.25,
+  "zizmor_seconds": 0.34,
   "actionlint_seconds": 0.01
  }
 }

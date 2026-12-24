@@ -173,7 +173,9 @@ CODE_INPUTS: dict[str, tuple[str, ...]] = {
 }
 
 # --- Actions with attacker-influenced outputs --------------------------------------------------
-_FILES_OUT = re.compile(r"(_files|^files|^all|^added|^modified|^removed|^renamed)", re.I)
+_FILES_OUT = re.compile(
+    r"^(?!any_|only_)(?!.*_count$)(?:.*_files|files|all|added|modified|removed|renamed)", re.I
+)
 TAINTED_OUTPUTS: dict[str, tuple[re.Pattern[str], Kind]] = {
     "tj-actions/changed-files": (_FILES_OUT, _T),
     "tj-actions/verify-changed-files": (_FILES_OUT, _T),
@@ -190,9 +192,14 @@ TAINTED_OUTPUTS: dict[str, tuple[re.Pattern[str], Kind]] = {
         _T | _R,
     ),
     "peter-evans/find-comment": (re.compile(r"^comment-body$"), _M),
+    "xt0rted/slash-command-action": (re.compile(r"^command-arguments$"), _T),
     "octokit/request-action": (re.compile(r"^data$"), _M | _R),
     "octokit/graphql-action": (re.compile(r"^data$"), _M | _R),
 }
+# These read the API, so their data is attacker-written on every event, scheduled runs included.
+API_ACTIONS = frozenset(
+    {"octokit/request-action", "octokit/graphql-action", "peter-evans/find-comment"}
+)
 # Outputs that only name an attacker commit (safe in scripts, unsafe to check out and run).
 REF_OUTPUTS: dict[str, re.Pattern[str]] = {
     "xt0rted/pull-request-comment-branch": re.compile(r"^head_sha$"),

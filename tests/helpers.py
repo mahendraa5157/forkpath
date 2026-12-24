@@ -4,8 +4,8 @@ import textwrap
 
 from forkpath import yamltree
 from forkpath.analysis import analyse
+from forkpath.facts import Settings
 from forkpath.findings import Result
-from forkpath.jobflow import Settings
 from forkpath.loader import build_action, build_workflow
 from forkpath.model import Repo
 from forkpath.yamltree import Map

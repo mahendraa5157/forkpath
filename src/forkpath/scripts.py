@@ -11,7 +11,7 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 
 from forkpath import limits, taint
-from forkpath.knowledge import ANY_EVENT, Kind
+from forkpath.knowledge import ANY_EVENT, OUTSIDER, Kind
 from forkpath.taint import Taint, Taints
 
 type Resolve = Callable[[str], Taints]
@@ -29,6 +29,8 @@ _REDIRECT = re.compile(
     rf"|Out-File\s[^|]*?{_FILE_VAR}|Add-Content\s[^|]*?{_FILE_VAR})",
     re.I,
 )
+_OPENS = re.compile(r"(?:^|[;&|]\s*|\bthen\s+|\bdo\s+)\s*(?:if|for|while|until|case)\b")
+_CLOSES = re.compile(r"(?:^|[;\s])(?:fi|done|esac)\b")
 _ECHO = re.compile(
     r"(?:echo|printf|Write-Output|Write-Host)\s+(?:-\w+\s+)*[\"']?([\w.-]+)=(.*)", re.I
 )
@@ -45,6 +47,7 @@ _PR_API = re.compile(
     r"\b(?:pulls?|issues?|comments|commits)\b",
     re.I,
 )
+_EVENT_FILE = re.compile(r"GITHUB_EVENT_PATH|github\.event_path", re.I)
 _GIT_META = re.compile(r"\bgit\s+(?:diff|log|show|diff-tree|ls-files|branch|describe)\b")
 _FILE_READ = re.compile(
     r"\$\(\s*<|\b(?:cat|head|tail|jq|yq|sed|awk|grep|cut|sort|find|ls|Get-Content|unzip\s+-p)\b"
@@ -101,6 +104,9 @@ _GIT_SWITCH = re.compile(
 _ARTIFACT = re.compile(
     r"\bgh\s+run\s+download\b|actions/artifacts/|\barchive_download_url\b|downloadArtifact\b"
 )
+
+
+EVENT_TAINT = Taint("fields of the event file ($GITHUB_EVENT_PATH)", _ANY_TEXT | Kind.REF, OUTSIDER)
 
 
 @dataclass(slots=True)
@@ -162,6 +168,7 @@ class _Reader:
         self.around = around
         self.vars: dict[str, Taints] = dict(around.env)
         self.facts = ScriptFacts()
+        self.branches = 0  # open if/for/while/case blocks
 
     def fragment(self, text: str) -> Taints:
         """Untrusted data that may appear in the output of a shell fragment."""
@@ -172,6 +179,8 @@ class _Reader:
         found = taint.merge(self.around.resolve(text), *known)
         if _PR_API.search(text):
             found = taint.merge(found, (API_TAINT,))
+        if _EVENT_FILE.search(text) and _FILE_READ.search(text):
+            found = taint.merge(found, (EVENT_TAINT,))
         if self.around.files and _FILE_READ.search(text):
             found = taint.merge(found, self.around.files)
         if self.around.git and _GIT_META.search(text):
@@ -201,7 +210,9 @@ class _Reader:
                 self._write(target, line[: redirect.start()] if redirect else line, number)
             self._commands(line, number)
             self._evaluates(line, number)
+            self.branches += len(_OPENS.findall(line))
             self._variables(line)
+            self.branches = max(0, self.branches - len(_CLOSES.findall(line)))
         if open_value:
             self.facts.writes.append(Write(open_value[0], open_value[1], pending, open_value[3]))
         self._effects(logical)
@@ -236,7 +247,9 @@ class _Reader:
         if match := _WHITELIST.search(line):
             self.vars.pop(match[1], None)
         elif match := _ASSIGN.match(line):
-            self.vars[match[1]] = self.fragment(match[2])
+            # Inside a branch the assignment may not happen, so the old value still counts.
+            old = self.vars.get(match[1], ()) if self.branches > 0 else ()
+            self.vars[match[1]] = taint.merge(old, self.fragment(match[2]))
         elif match := _LOOP.match(line):
             name = match[1] or match[3]
             self.vars[name] = self.fragment(match[2] or match[4] or line)
@@ -303,7 +316,17 @@ API_TAINT = Taint(
 
 
 def _narrow(taints: Taints, text: str) -> Taints:
-    """If the fragment selects JSON fields, keep only what those fields can carry."""
+    """If the fragment selects JSON fields, keep only what those fields can carry.
+
+    That holds for GitHub's own API data. In a file the attacker wrote, ``.number`` can be any
+    text at all, so file taints are never narrowed.
+    """
+    files = taint.of_kind(taints, Kind.FILE)
+    others = tuple(t for t in taints if t not in files)
+    return taint.merge(files, _narrow_api(others, text))
+
+
+def _narrow_api(taints: Taints, text: str) -> Taints:
     selected = " ".join(m[1] for m in _JQ_FILTER.finditer(text))
     if not selected:
         fields = _JSON_FIELDS.search(text)
@@ -321,7 +344,7 @@ def _narrow(taints: Taints, text: str) -> Taints:
     unknown_field = not kind and not re.search(
         r"\b(?:number|id|state|author|login|isDraft|url|mergeable|databaseId)\b", selected
     )
-    return taints if unknown_field else taint.limit(taints, kind | Kind.FILE if kind else kind)
+    return taints if unknown_field else taint.limit(taints, kind)
 
 
 def read_shell(text: str, around: Surroundings) -> ScriptFacts:

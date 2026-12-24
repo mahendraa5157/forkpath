@@ -78,7 +78,7 @@ The scanner is run on untrusted repositories, often in CI, so its input is hosti
 ## 4. Architecture
 
 ```
-files -> yamltree -> model -> taint/jobflow -> facts ----+
+files -> yamltree -> model -> engine/walker -> facts ----+
                                 |                        +-> paths -> report (text, JSON, SARIF, Mermaid)
                      scenario (if: evaluator) -> gates --+
                      rules (configuration) -> findings --+
@@ -92,7 +92,9 @@ files -> yamltree -> model -> taint/jobflow -> facts ----+
 | `knowledge` | Data tables: untrusted contexts, action behaviour, platform guards |
 | `scenario` | Evaluates `if:` in three-valued logic *as an outsider*, collecting gates |
 | `scripts` | Conservative reading of shell: assignments, `$GITHUB_OUTPUT`, code execution |
-| `jobflow` | Propagates taint through env, outputs, needs, matrix, composite actions, reusable workflows, artifacts |
+| `engine` | Runs all workflows to a fixed point; callers, reusable workflows, job reachability |
+| `walker`, `facts`, `taint` | One job, step by step: env, outputs, matrix, composite actions, artifacts |
+| `capabilities` | What a job holds: token scopes, secret names, runner, caches |
 | `rules` | Configuration checks: permissions, pins, secrets, runners |
 | `paths` | Builds the attack graph and enumerates shortest paths to impact |
 | `report` | Text, JSON, SARIF, Mermaid |

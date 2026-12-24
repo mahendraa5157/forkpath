@@ -13,8 +13,9 @@ from dataclasses import dataclass
 
 from forkpath import capabilities, knowledge, limits
 from forkpath.capabilities import Impact
+from forkpath.engine import Engine
+from forkpath.facts import ARTIFACT, DISPATCH, Fact, JobKey
 from forkpath.findings import AttackPath, Finding, PathStep, Severity
-from forkpath.jobflow import ARTIFACT, DISPATCH, Engine, Fact, JobKey
 from forkpath.model import Job, Loc, Workflow
 from forkpath.rules import easiest_gates
 from forkpath.scenario import Gate

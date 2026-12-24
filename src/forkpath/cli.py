@@ -9,8 +9,8 @@ from pathlib import Path
 
 from forkpath import __version__
 from forkpath.analysis import analyse
+from forkpath.facts import Settings
 from forkpath.findings import RULES, Result, Severity
-from forkpath.jobflow import Settings
 from forkpath.loader import LoadError, load
 from forkpath.model import Repo
 from forkpath.report import jsonout, mermaid, sarif, text

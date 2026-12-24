@@ -242,6 +242,7 @@ def corpus() -> dict[str, Any]:
         "forkpath (attack path)": set(),
         "zizmor (any finding)": set(),
         "zizmor (high severity)": set(),
+        "zizmor (high, without unpinned-uses)": set(),
         "actionlint (untrusted input)": set(),
     }
     for name in truth:
@@ -251,8 +252,11 @@ def corpus() -> dict[str, Any]:
         results = zizmor(folder)
         if results:
             said["zizmor (any finding)"].add((name, 0))
-        if any(r["determinations"]["severity"] == "High" for r in results):
+        high = {r["ident"] for r in results if r["determinations"]["severity"] == "High"}
+        if high:
             said["zizmor (high severity)"].add((name, 0))
+        if high - {"unpinned-uses"}:
+            said["zizmor (high, without unpinned-uses)"].add((name, 0))
         if actionlint(folder):
             said["actionlint (untrusted input)"].add((name, 0))
     actual = {(n, 0) for n, v in truth.items() if v["exploitable"]}
